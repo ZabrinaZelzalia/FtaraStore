@@ -1,0 +1,10 @@
+# Config sensitif - jangan di-commit ke git!
+config/database.php
+config/digiflazz.php
+config/midtrans.php
+
+# Folder yang tidak perlu
+assets/images/uploads/
+*.log
+.DS_Store
+Thumbs.db

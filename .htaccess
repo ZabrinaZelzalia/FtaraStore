@@ -1,0 +1,43 @@
+Options -Indexes
+RewriteEngine On
+
+# ── Sesuaikan RewriteBase ──────────────────────────────────────
+# Localhost subfolder:   RewriteBase /ftarastore/
+# Production root domain: RewriteBase /
+RewriteBase /ftarastore/
+
+# ── Security Headers ───────────────────────────────────────────
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-XSS-Protection "1; mode=block"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+# ── Block akses langsung ke folder sensitif ────────────────────
+RewriteRule ^includes/  - [F,L]
+RewriteRule ^config/    - [F,L]
+
+# ── Force HTTPS — aktifkan di production setelah SSL siap ──────
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ── Clean URL ─────────────────────────────────────────────────
+RewriteRule ^game/([a-z0-9\-]+)/?$  pages/game.php?slug=$1 [QSA,L]
+RewriteRule ^cek-transaksi/?$       pages/cek-transaksi.php [QSA,L]
+RewriteRule ^login/?$               auth/login.php [QSA,L]
+RewriteRule ^register/?$            auth/register.php [QSA,L]
+RewriteRule ^logout/?$              auth/logout.php [L]
+RewriteRule ^kalkulator/?$          pages/kalkulator.php [QSA,L]
+RewriteRule ^leaderboard/?$         pages/leaderboard.php [QSA,L]
+RewriteRule ^search/?$              pages/search.php [QSA,L]
+RewriteRule ^faq/?$                 pages/faq.php [QSA,L]
+RewriteRule ^terms/?$               pages/terms.php [QSA,L]
+RewriteRule ^admin/?$               admin/index.php [QSA,L]
+
+# ── Error pages (hanya untuk root domain, hapus jika subfolder) ─
+# ErrorDocument 404 /index.php
+# ErrorDocument 403 /index.php
+
+# ── PHP settings (jika diizinkan hosting) ─────────────────────
+# php_flag display_errors Off
+# php_value upload_max_filesize 2M
+# php_value post_max_size 2M
